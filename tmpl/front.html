@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki: {{.Page.Title}}</title>
+    <style>
+        /* Basic Styling for the FrontPage (Dark Theme) */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #1a1a1a;
+            /* Dark background */
+            color: #ddd;
+            /* Light text for contrast */
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #242424;
+            /* Slightly lighter inner container */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            /* Essential for absolute logo positioning */
+        }
+
+        /* Wiki Title Styling */
+        h1 {
+            color: #4da6ff;
+            /* Bright blue for the title */
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            margin-right: 120px;
+            /* Space for the logo */
+        }
+
+        /* Welcome Header Styling */
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #eee;
+        }
+
+        /* Section Header Styling (e.g., "Existing Pages") */
+        h3 {
+            font-size: 1.4em;
+            margin-top: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        /* Logo Positioning and Styling */
+        .logo {
+            position: absolute;
+            /* Take the element out of the normal document flow */
+            top: 30px;
+            /* Distance from the top of the container */
+            right: 30px;
+            /* Distance from the right of the container */
+            width: 300px;
+            /* Fixed size */
+            height: 300px;
+            /* Makes the image circular */
+            box-shadow: 0 0 10px rgba(77, 166, 255, 0.4);
+            /* Subtle glow effect */
+            object-fit: cover;
+        }
+
+        /* Standard Paragraph Styling */
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Styling for the list of pages */
+        .page-list li {
+            margin-bottom: 10px;
+            /* Adds space between list items */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="/img/logo.png" alt="Wiki Logo" class="logo"
+            onerror="this.onerror=null; this.src='/img/placeholder.png'">
+
+        <h1>{{.Page.Title}}</h1>
+
+        <h2>Welcome to the Wiki!</h2>
+
+        <h3>Existing Pages</h3>
+        <ul class="page-list">
+            {{range .Titles}}
+            <li>
+                <a href="/view/{{.}}">{{.}}</a>
+            </li>
+            {{else}}
+            <li>
+                <p>No other pages exist yet. <a href="/edit/FirstPage">Create your first page?</a></p>
+            </li>
+            {{end}}
+        </ul>
+
+        <hr>
+        <h3>Create New Page</h3>
+        <div>
+            <input type="text" id="newPageTitle" placeholder="New Page Name" style="width: 200px;">
+            <button type="button" onclick="createNewPage()">Create</button>
+        </div>
+
+    </div>
+    <script>
+        function createNewPage() {
+            // 1. Get the title from the input box
+            var title = document.getElementById("newPageTitle").value;
+
+            // 2. Define the same regex you use in Go (letters and numbers)
+            var validRegex = /^[a-zA-Z0-9]+$/;
+
+            // 3. Validate the title
+            if (title === "") {
+                alert("Please enter a page title.");
+                return;
+            }
+            if (title === "FrontPage") {
+                alert("Cannot create a page with that title.");
+                return;
+            }
+            if (!validRegex.test(title)) {
+                alert("Invalid title. Please use only letters and numbers.");
+                return;
+            }
+
+            // 4. If all checks pass, redirect to the new edit page
+            window.location.href = "/edit/" + title;
+        }
+    </script>
+</body>
+
+</html>
